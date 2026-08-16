@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porto 2027 — The Pitch</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#120d0c;
+    --ink2:#1c1513;
+    --cream:#f6efe6;
+    --gold:#d9a441;
+    --port:#7b1f2b;
+    --port2:#a8323f;
+    --muted:#b3a79c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:"Barlow","Helvetica Neue",Arial,sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  h1,h2,h3,.display{font-family:"Bebas Neue","Barlow Condensed",Impact,"Haettenschweiler",sans-serif;font-weight:400;letter-spacing:2px;line-height:0.95}
+  a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(217,164,65,.4)}
+  a:hover{color:#fff;border-bottom-color:#fff}
+
+  /* HERO */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;
+    background:#2a1a16 url("https://commons.wikimedia.org/wiki/Special:FilePath/(Porto)%20Quai%20de%20la%20Ribeira%20(21623173394).jpg?width=1600") center 60%/cover no-repeat;}
+  .hero:after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(18,13,12,.55) 0%,rgba(18,13,12,.15) 35%,rgba(18,13,12,.92) 100%);}
+  .hero-inner{position:relative;z-index:2;width:100%;padding:0 0 54px}
+  .kicker{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:5px;font-size:13px;color:var(--gold)}
+  .hero h1{font-size:clamp(72px,17vw,190px);margin:6px 0 2px;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+  .hero h1 span{color:var(--gold)}
+  .hero .tag{font-family:"Barlow Condensed",sans-serif;font-size:clamp(19px,2.6vw,30px);letter-spacing:1px;color:#fff;max-width:640px}
+  .rule{width:70px;height:3px;background:var(--gold);margin:18px 0}
+
+  /* SECTIONS */
+  section{padding:76px 0;border-top:1px solid rgba(246,239,230,.08)}
+  .eyebrow{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:6px;font-size:12px;color:var(--gold);margin-bottom:8px}
+  h2{font-size:clamp(46px,8vw,86px);margin-bottom:14px}
+  h2 em{font-style:normal;color:var(--port2)}
+  .lead{font-size:19px;max-width:660px;color:#e8ded1}
+  .grid{display:grid;gap:26px;margin-top:34px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+
+  figure{margin:0;background:linear-gradient(135deg,#3a2320,#1b1211);border-radius:2px;overflow:hidden}
+  figure img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3;transition:transform .6s ease}
+  figure:hover img{transform:scale(1.04)}
+  figure.tall img{aspect-ratio:3/4}
+  figure.wide img{aspect-ratio:16/9}
+  figcaption{font-family:"Barlow Condensed",sans-serif;letter-spacing:1px;text-transform:uppercase;font-size:12px;color:var(--muted);padding:9px 2px}
+
+  .card{background:var(--ink2);border:1px solid rgba(246,239,230,.09);padding:22px 24px;border-radius:2px}
+  .card h3{font-size:27px;color:var(--gold);margin-bottom:6px}
+  .card p{font-size:15.5px;color:#ded3c6}
+  .price{font-family:"Barlow Condensed",sans-serif;color:var(--gold);font-size:14px;letter-spacing:1px;text-transform:uppercase;margin-top:10px;display:block}
+
+  .quote{border-left:3px solid var(--port2);padding:6px 0 6px 20px;margin:30px 0;font-size:22px;font-family:"Barlow Condensed",sans-serif;letter-spacing:.5px;color:#fff}
+
+  ul.hit{list-style:none;margin-top:26px}
+  ul.hit li{padding:13px 0;border-bottom:1px solid rgba(246,239,230,.09);display:flex;gap:16px;align-items:baseline}
+  ul.hit li b{font-family:"Bebas Neue","Barlow Condensed",sans-serif;font-size:22px;letter-spacing:1px;color:var(--gold);min-width:150px}
+  ul.hit li span{font-size:15.5px;color:#ded3c6}
+
+  /* DAY PLAN */
+  .day{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid rgba(246,239,230,.09)}
+  .day .d{font-family:"Bebas Neue","Barlow Condensed",sans-serif;font-size:30px;letter-spacing:2px;color:var(--port2)}
+  .day p{font-size:15.5px;color:#ded3c6}
+
+  /* APARTMENT */
+  .base{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:36px;margin-top:34px;align-items:start}
+  .score{background:var(--ink2);border:1px solid rgba(217,164,65,.3);padding:26px;border-radius:2px;text-align:center}
+  .score .n{font-family:"Bebas Neue","Barlow Condensed",sans-serif;font-size:86px;color:var(--gold);line-height:.9}
+  .score .of{font-family:"Barlow Condensed",sans-serif;letter-spacing:3px;text-transform:uppercase;font-size:12px;color:var(--muted);margin-bottom:16px;display:block}
+  .score .src{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.5}
+  .bars{margin-top:18px;text-align:left}
+  .bar{margin-bottom:11px}
+  .bar span{display:flex;justify-content:space-between;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:12px;color:#ded3c6}
+  .bar i{display:block;height:4px;background:rgba(246,239,230,.12);margin-top:4px;border-radius:2px;overflow:hidden}
+  .bar i b{display:block;height:100%;background:var(--gold)}
+  .walk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:26px}
+  .walk div{background:var(--ink2);border:1px solid rgba(246,239,230,.09);padding:14px 16px}
+  .walk b{font-family:"Bebas Neue","Barlow Condensed",sans-serif;color:var(--gold);font-size:26px;letter-spacing:1px;display:block}
+  .walk small{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:12px;color:var(--muted)}
+  @media(max-width:760px){.base{grid-template-columns:1fr}}
+
+  /* LOGISTICS */
+  .logistics{background:#0b0807}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:30px}
+  .opt{border:1px solid rgba(246,239,230,.14);padding:26px;border-radius:2px;background:var(--ink2)}
+  .opt.b{border-color:var(--gold);box-shadow:0 0 0 1px rgba(217,164,65,.25)}
+  .opt .lbl{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:3px;font-size:11px;color:var(--muted)}
+  .opt h3{font-size:34px;margin:4px 0 12px}
+  .opt .big{font-family:"Bebas Neue","Barlow Condensed",sans-serif;font-size:62px;color:var(--gold);line-height:1}
+  .opt .sub{font-size:14px;color:var(--muted)}
+  .opt p{font-size:15px;color:#ded3c6;margin-top:12px}
+  table{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid rgba(246,239,230,.1)}
+  th{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:2px;font-size:12px;color:var(--gold)}
+  td.n{text-align:right;white-space:nowrap}
+  tr.tot td{font-weight:600;color:#fff;background:rgba(217,164,65,.07)}
+  .footnote{font-size:13.5px;color:var(--muted);margin-top:14px}
+  footer{padding:46px 0 64px;text-align:center;color:var(--muted);font-size:13px}
+  footer .big{font-family:"Bebas Neue","Barlow Condensed",sans-serif;font-size:44px;color:var(--gold);letter-spacing:3px;display:block;margin-bottom:8px}
+  @media(max-width:640px){.day{grid-template-columns:1fr;gap:4px}ul.hit li{flex-direction:column;gap:2px}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="wrap">
+      <div class="kicker">Four days &bull; Five lads &bull; One very good idea</div>
+      <h1>PORTO <span>2027</span></h1>
+      <div class="rule"></div>
+      <p class="tag">Cheap flights. Great steak sandwiches. An entire hillside across the river that exists purely to age wine. And a Sunday spent in a vineyard with a driver, so nobody has to hold back.</p>
+    </div>
+  </div>
+</header>
+
+<!-- WINE -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Reason one</div>
+    <h2>The <em>Wine</em></h2>
+    <p class="lead">Directly opposite our apartment, across the Dom Luís I bridge, sits Vila Nova de Gaia &mdash; a square kilometre of cellars where the port houses have aged their stock since the 1700s. Their names are painted across the rooftops in letters you can read from the Porto side. Around 60 lodges. Most of them open. Tastings from about &euro;15 a head.</p>
+
+    <div class="grid g2">
+      <figure>
+        <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sandeman%20Port%20Winery%20and%20Classical%20Facades%20-%20Gaia%20District%20-%20Porto,%20Portugal%20(4642954848).jpg?width=1000" alt="Port lodges in Vila Nova de Gaia">
+        <figcaption>Gaia &mdash; the lodge rooftops, five minutes' walk from the flat</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Choice%20Old%20Port%20(6724965215).jpg?width=1000" alt="A glass of aged tawny port">
+        <figcaption>Tawny, ruby, vintage, white &mdash; we will be working through them</figcaption>
+      </figure>
+    </div>
+
+    <ul class="hit">
+      <li><b>Taylor's</b><span>Since 1692. Hilltop lodge, cool cellars, peacocks in the garden, and a terrace bar you can sit at without buying a tour. <a href="https://www.google.com/maps/search/?api=1&amp;query=Taylor%27s%20Port%20Vila%20Nova%20de%20Gaia" target="_blank" rel="noopener">Map</a></span></li>
+      <li><b>Graham's</b><span>The postcard view back over Porto, and a proper tasting room. Book ahead on a Saturday.</span></li>
+      <li><b>Cálem</b><span>Closest to the bridge, cheapest tour, and a fado session in the evening if we fancy it.</span></li>
+      <li><b>Porto Cruz</b><span>Skip the museum, go straight up. Rooftop terrace, port cocktails, sunset over the whole city. <a href="https://www.porto-cruz.com/en/our-experiences/espaco-porto-cruz/" target="_blank" rel="noopener">porto-cruz.com</a></span></li>
+    </ul>
+
+    <p class="quote">Port is the only great wine in the world aged in the middle of a city. That city is a fifteen-minute walk from our front door.</p>
+  </div>
+</section>
+
+<!-- FOOD -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Reason two</div>
+    <h2>The <em>Food</em></h2>
+    <p class="lead">Porto's signature dish is a sandwich containing steak, sausage, ham and cheese, buried under melted cheese, drowned in a beer-and-tomato sauce, topped with a fried egg and served on chips. It is called the francesinha. It costs about &euro;12. It is not a starter.</p>
+
+    <div class="grid g2">
+      <figure class="wide">
+        <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Francesinha%20encaixados%20porto%20portugal.jpg?width=1200" alt="Francesinha, Porto's signature sandwich">
+        <figcaption>The francesinha &mdash; exhibit A</figcaption>
+      </figure>
+      <figure class="wide">
+        <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Francesinha%20en%20Oporto%20(7%20de%20Julio)%20(7614541824).jpg?width=1200" alt="Francesinha served with a cold Super Bock">
+        <figcaption>Served, correctly, with a cold Super Bock</figcaption>
+      </figure>
+    </div>
+
+    <ul class="hit">
+      <li><b>Bifana</b><span>Thin marinated pork in a crusty roll. Two euros. The correct 11pm decision and the correct 3pm decision.</span></li>
+      <li><b>Petiscos</b><span>Portuguese tapas &mdash; presunto, chouriço, octopus salad, cheese. Ordered in bulk, shared badly.</span></li>
+      <li><b>Bacalhau</b><span>Salt cod, done a thousand ways. Try it baked with olive oil, potatoes and garlic before anyone tells you it's boring.</span></li>
+      <li><b>Pastel de nata</b><span>Custard tart, burnt on top, eaten warm, ideally before anyone else is awake.</span></li>
+      <li><b>Bolh&atilde;o Market</b><span>Restored covered market in the centre &mdash; cheese, ham, wine, and stallholders who'll feed you samples.</span></li>
+      <li><b>Steak &amp; seafood</b><span>Grilled sardines, garlic prawns, and beef so cheap it feels like an admin error.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- NIGHT -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Reason three</div>
+    <h2>The <em>Night</em></h2>
+    <p class="lead">Two streets &mdash; Galerias de Paris and Rua de C&acirc;ndido dos Reis &mdash; hold about thirty bars between them, and the whole thing spills into the street. It's five minutes from the apartment door. Beer is around &euro;2.50. Nobody is getting a taxi home.</p>
+
+    <div class="grid g2">
+      <figure class="wide">
+        <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Porto,%20Pra%C3%A7a%20da%20Ribeira%20(01).jpg?width=1200" alt="Praça da Ribeira, Porto">
+        <figcaption>Ribeira &mdash; riverside bars under the bridge</figcaption>
+      </figure>
+      <figure class="wide">
+        <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Porto%20-%20Ribeira%20desde%20cais%20de%20Gaia.jpg?width=1200" alt="Porto's Ribeira waterfront seen from Gaia">
+        <figcaption>The view back from the Gaia side at dusk</figcaption>
+      </figure>
+    </div>
+
+    <ul class="hit">
+      <li><b>Base Porto</b><span>Deckchairs in an olive grove behind the Cl&eacute;rigos tower. Friday, 5pm, first drink of the trip. <a href="https://www.google.com/maps/search/?api=1&amp;query=Base%20Porto%20bar" target="_blank" rel="noopener">Map</a></span></li>
+      <li><b>Galerias</b><span>The strip. Starts late, ends later, costs almost nothing.</span></li>
+      <li><b>Rooftops</b><span>Porto Cruz for the sunset, Douro Sky Lounge for the last night if it's still running.</span></li>
+      <li><b>Ribeira</b><span>Riverside terraces under the bridge &mdash; the tourist-priced bit, but worth one round for the view.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DOURO -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Reason four &mdash; the big one</div>
+    <h2>The <em>Douro</em></h2>
+    <p class="lead">Sunday, we hire a driver and a minivan and go an hour and a half up the river into the oldest demarcated wine region on earth: terraced vineyards stacked hundreds of metres up both banks, a UNESCO-listed valley, a working quinta, a long lunch, and as much tasting as we like &mdash; because none of us is driving.</p>
+
+    <div class="grid g3">
+      <figure class="tall">
+        <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Vall%C3%A9e%20du%20Douro%20-%20vignoble%20de%20porto.JPG?width=900" alt="Terraced vineyards of the Douro Valley">
+        <figcaption>Terraces above the river</figcaption>
+      </figure>
+      <figure class="tall">
+        <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20town%20of%20Pinhao%20from%20Miradouro%20Torguiano%20de%20S%C3%A3o%20Cristov%C3%A3o%20do%20Douro%20-%20Portugal%20(54343202868).jpg?width=900" alt="Pinhão seen from a viewpoint above the Douro">
+        <figcaption>Pinh&atilde;o, from above</figcaption>
+      </figure>
+      <figure class="tall">
+        <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Vila%20do%20Pinh%C3%A3o.jpg?width=900" alt="Vineyard terraces around Pinhão">
+        <figcaption>The quinta country</figcaption>
+      </figure>
+    </div>
+
+    <ul class="hit">
+      <li><b>The route</b><span>Porto &rarr; Peso da R&eacute;gua &rarr; Pinh&atilde;o &rarr; quinta tour and tasting &rarr; long lunch &rarr; home.</span></li>
+      <li><b>The extra</b><span>A one-hour rabelo boat out of Pinh&atilde;o, on the water, between the terraces.</span></li>
+      <li><b>The cost</b><span>Roughly &pound;80&ndash;120 each all in for a private driver split five ways &mdash; the single best day of the weekend.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SHAPE OF THE WEEKEND -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">How it plays out</div>
+    <h2>The <em>Weekend</em></h2>
+
+    <div class="day"><div class="d">Friday</div><p><b>Land at 10:30.</b> Bags dropped by noon, lunch and a beer on Rua do Almada. Afternoon walk through <a href="https://livrarialello.pt/en/" target="_blank" rel="noopener">Livraria Lello</a>, Cl&eacute;rigos and S&atilde;o Bento station. Drinks at Base Porto at 5. Dinner at 7:30. Galerias from 9:30 until it stops being sensible.</p></div>
+    <div class="day"><div class="d">Saturday</div><p><b>Old town, then over the water.</b> Ribeira and the Dom Luís I bridge in the morning, Six Bridges river cruise at 3, port lodges in Gaia after, sunset on the Porto Cruz roof, dinner, and back into town.</p></div>
+    <div class="day"><div class="d">Sunday</div><p><b>The Douro.</b> Out early with the driver, back in the evening, final-night dinner and a rooftop nightcap.</p></div>
+    <div class="day"><div class="d">Monday</div><p><b>Nata, coffee, airport.</b> 11:45 flight, home for tea at 2:10pm.</p></div>
+  </div>
+</section>
+
+<!-- APARTMENT -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Where we're staying</div>
+    <h2>The <em>Base</em></h2>
+    <p class="lead">PortoSense Almada, Rua do Almada 289 &mdash; a whole apartment to ourselves, dead centre of town. Three bedrooms, two bathrooms, five beds, a proper kitchen for breakfasts, and a private terrace for pre-dinner drinks. Guests on Booking.com rate the location 9.8 out of 10 and value for money 9.0, and it holds a Guests' Choice badge across nearly a hundred reviews.</p>
+
+    <div class="base">
+      <div class="score">
+        <div class="n">8.6</div>
+        <span class="of">Booking.com &bull; Fabulous</span>
+        <div class="bars">
+          <div class="bar"><span>Location <b>9.8</b></span><i><b style="width:98%"></b></i></div>
+          <div class="bar"><span>Value for money <b>9.0</b></span><i><b style="width:90%"></b></i></div>
+          <div class="bar"><span>Staff <b>9.5</b></span><i><b style="width:95%"></b></i></div>
+          <div class="bar"><span>Comfort <b>8.9</b></span><i><b style="width:89%"></b></i></div>
+          <div class="bar"><span>Cleanliness <b>8.9</b></span><i><b style="width:89%"></b></i></div>
+          <div class="bar"><span>Wifi <b>9.5</b></span><i><b style="width:95%"></b></i></div>
+        </div>
+        <div class="src">Guests' Choice &bull; 92 verified reviews<br>
+        <a href="https://www.booking.com/hotel/pt/portosense-almada.html" target="_blank" rel="noopener">See it on Booking.com</a><br>
+        <a href="https://www.portosense.com/almada/en/" target="_blank" rel="noopener">portosense.com</a></div>
+      </div>
+
+      <div>
+        <ul class="hit" style="margin-top:0">
+          <li><b>The space</b><span>Three bedrooms, five beds, two bathrooms, sunken living room, parquet floors and a lot of character. Fully kitted kitchen, washing machine, dishwasher, air-con throughout.</span></li>
+          <li><b>The terrace</b><span>Private outdoor area with furniture &mdash; where Friday actually starts, an hour before we go out.</span></li>
+          <li><b>The street</b><span>Rua do Almada is lined with restaurants, tapas places, bars and vintage shops. Reviewers keep calling it the perfect base for the old town.</span></li>
+          <li><b>The cost</b><span>&pound;772 for the whole apartment for four nights &mdash; <b>&pound;154 each</b>. There's a refundable &euro;200 damage deposit taken on arrival.</span></li>
+        </ul>
+
+        <div class="walk">
+          <div><b>6 min</b><small>S&atilde;o Bento station</small></div>
+          <div><b>6 min</b><small>Livraria Lello</small></div>
+          <div><b>7 min</b><small>Cl&eacute;rigos Tower</small></div>
+          <div><b>12 min</b><small>Ribeira &amp; the bridge</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGISTICS -->
+<section class="logistics">
+  <div class="wrap">
+    <div class="eyebrow">And now the boring bit</div>
+    <h2>Dates &amp; <em>Damage</em></h2>
+    <p class="lead">Same flights, same times, same apartment, same plan. Two possible weekends &mdash; the only difference is the price and how much leave it costs you.</p>
+
+    <div class="opts">
+      <div class="opt">
+        <div class="lbl">Option A &bull; bank holiday</div>
+        <h3>Fri 28 &ndash; Mon 31 May</h3>
+        <div class="big">&pound;404</div>
+        <div class="sub">per person, flights + apartment</div>
+        <p>Flights &pound;250pp. Monday is the spring bank holiday, so it only costs you <b>one day of leave</b>.</p>
+      </div>
+      <div class="opt b">
+        <div class="lbl">Option B &bull; &pound;73 cheaper</div>
+        <h3>Fri 4 &ndash; Mon 7 June</h3>
+        <div class="big">&pound;331</div>
+        <div class="sub">per person, flights + apartment</div>
+        <p>Flights &pound;177pp. A normal Monday, so it costs <b>two days of leave</b> &mdash; but a quieter city and easier bookings.</p>
+      </div>
+    </div>
+
+    <table>
+      <tr><th>What</th><th>Option A &bull; 28&ndash;31 May</th><th>Option B &bull; 4&ndash;7 June</th></tr>
+      <tr><td>BA, Gatwick &harr; Porto (07:50 out / 11:45 back)</td><td class="n">&pound;250pp</td><td class="n">&pound;177pp</td></tr>
+      <tr><td>PortoSense Almada &mdash; 3 beds, 2 baths, central</td><td class="n">&pound;154pp</td><td class="n">&pound;154pp</td></tr>
+      <tr class="tot"><td>Flights + apartment</td><td class="n">&pound;404pp</td><td class="n">&pound;331pp</td></tr>
+      <tr><td>Douro day with private driver</td><td class="n">~&pound;80&ndash;120pp</td><td class="n">~&pound;80&ndash;120pp</td></tr>
+      <tr><td>Six Bridges cruise + port tasting</td><td class="n">~&pound;30&ndash;45pp</td><td class="n">~&pound;30&ndash;45pp</td></tr>
+      <tr><td>Food &amp; drink for four days</td><td class="n">~&pound;160&ndash;240pp</td><td class="n">~&pound;160&ndash;240pp</td></tr>
+      <tr class="tot"><td>All in</td><td class="n">~&pound;680&ndash;740pp</td><td class="n">~&pound;610&ndash;670pp</td></tr>
+    </table>
+    <p class="footnote">Before airport parking and anything anyone does that they later regret. Deposit needed to hold the apartment and the fares &mdash; both move fast, and the June fare is the more volatile of the two.</p>
+
+    <p class="quote" style="margin-top:34px">Pick a weekend, send your money, and I'll book it.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="big">Porto 2027</span>
+    Five lads &bull; Four days &bull; British Airways from Gatwick &bull; PortoSense Almada<br>
+    Photography: Wikimedia Commons contributors, used under Creative Commons licences.
+  </div>
+</footer>
+
+</body>
+</html>
